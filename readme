@@ -1,0 +1,80 @@
+SDN ARP Handling using Ryu
+
+Overview
+
+This project implements an SDN-based ARP handler using the Ryu controller.
+It reduces ARP broadcast traffic by replying directly from the controller and performs basic L2 switching.
+
+---
+
+Concepts
+
+- SDN: Separates control (controller) and data (switch)
+- ARP: Resolves IP → MAC
+- OpenFlow: Communication protocol between controller and switch
+
+---
+
+Requirements
+
+- Python 3
+- Ryu Controller
+
+  ```bash
+  pip install ryu
+  ```
+
+- Mininet
+
+  ```bash
+  sudo apt update
+  sudo apt install mininet
+  ```
+
+---
+
+▶️ Run the Project
+
+1.  Start Ryu Controller
+
+```bash
+ryu-manager arp_controller.py
+```
+
+2.  Start Mininet
+
+```bash
+sudo mn --topo single,2 --controller remote --switch ovsk
+```
+
+3.  Test
+
+```bash
+pingall
+```
+
+---
+
+How It Works
+
+- Switch sends unknown packets to controller
+- Controller:
+  - Learns MAC → Port
+  - Learns IP → MAC
+  - Replies to ARP if known (no broadcast)
+
+- Installs flow rules for faster forwarding
+
+---
+
+Features
+
+- ARP optimization (reduced broadcast)
+- MAC learning switch
+- Flow rule installation
+
+---
+
+Outcome
+
+Efficient, programmable network behavior using SDN with reduced overhead.
